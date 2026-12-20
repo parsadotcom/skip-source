@@ -1,3 +1,4 @@
+'''Skipmain module The main module of the applications'''
 # from time import sleep
 import keyboard
 
@@ -25,14 +26,7 @@ def set_speaker():
   if index == 0:
     index = 1
   elif index == 1:
-    index = 0
-    
-def continue_story():
-  story = True
-
-def skip_story():
-  story = False
-
+    index = 0    
 
 def start_story():  
   for dialog in dialogs:
@@ -43,8 +37,19 @@ def start_story():
     else:
       print(f"{speaker}: {dialog}")
       
-keyboard.add_hotkey("c", continue_story)
-keyboard.add_hotkey("x", skip_story)
-keyboard.add_hotkey("s", start_story)
+def skip_story():
+  global story
+  story = False
+  start_story()
   
-keyboard.wait()
+def continue_story():
+  global story
+  story = True
+  start_story()
+
+
+keyboard.add_hotkey("c", continue_story)
+keyboard.add_hotkey("s", skip_story)
+
+while True:
+  keyboard.wait()
