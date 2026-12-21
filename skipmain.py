@@ -1,20 +1,22 @@
-'''Skipmain module The main module of the applications'''
-# from time import sleep
+'''Skipmain module The main module of the application'''
+
 import keyboard
 
-dialogs = [
-  "Hello Jannie",
-  "Hello, Johnny. How are you doing?",
-  "I'm find, just dilly-dallying around...",
-  "You look suspicious! What's going on for real?",
-  "Hmmm nothing, how you doing?",
-  "Don't fool me Johnny, I know something's going on around here."
-]
+from levels.johnny_at_home import johnny_at_home_dialogs
+from levels.johnny_drinks import johnny_drinks_dialogs
 
-speakers = ["Jannie", "Johnny"]
+speakers = ["Jennie", "Johnny"]
 speaker = ""
 index = 0
 story = True
+freeplay = False # It has to be True for production and further developement cause the character is on the map in the beginning
+current_level = 1 # zero means freeplay
+
+levels = {
+  0: "free",
+  1: johnny_at_home_dialogs,
+  2: johnny_drinks_dialogs
+}
 
 def switch_speaker(index):
   global speaker
@@ -29,13 +31,15 @@ def set_speaker():
     index = 0    
 
 def start_story():  
-  for dialog in dialogs:
+  global current_level
+  for dialog in levels[current_level]:
     set_speaker()
     if story:
       print(f"{speaker}: {dialog}")
       input("Next...")
     else:
       print(f"{speaker}: {dialog}")
+  current_level += 1 
       
 def skip_story():
   global story
@@ -47,9 +51,17 @@ def continue_story():
   story = True
   start_story()
 
+# def enter_freeplay():
+#   global freeplay
+#   freeplay = True
+  
+# def choose_place():
+#   pass # I'm going to add new places to here
+#        # we need a map actually
 
 keyboard.add_hotkey("c", continue_story)
 keyboard.add_hotkey("s", skip_story)
+# keyboard.add_hotkey("f", enter_freeplay)
 
 while True:
   keyboard.wait()
